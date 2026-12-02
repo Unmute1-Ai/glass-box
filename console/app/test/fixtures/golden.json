@@ -1,0 +1,291 @@
+{
+  "S1": [
+    {
+      "digest": "beb7cca7fd1acaa61e828c87abb651563fd40f80e209fc599e1e161b15090c6f",
+      "kind": "EVIDENCE",
+      "payload": {
+        "detail": "urgency=2 below threshold",
+        "digest": "1b0db7336ddee30c",
+        "kind": "signal",
+        "source": "urgency"
+      },
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 0
+    },
+    {
+      "digest": "005745a04ec1fe9ab71fee464b3d6386c8371c548a41051b24e29232186948cf",
+      "kind": "EVIDENCE",
+      "payload": {
+        "detail": "public-tier signal",
+        "digest": "f80b9b32292fa3e5",
+        "kind": "policy",
+        "source": "privacy_guard"
+      },
+      "prev_hash": "beb7cca7fd1acaa61e828c87abb651563fd40f80e209fc599e1e161b15090c6f",
+      "seq": 1
+    },
+    {
+      "digest": "d323f375d5e91924f658451ddfaf4b95d2de59637a961e9ebc138a81b3903921",
+      "kind": "ASSESSMENT",
+      "payload": {
+        "confidence": 1.0,
+        "evaluators": [
+          "urgency",
+          "privacy_guard",
+          "low_confidence_caveat"
+        ],
+        "verdict": "no_action"
+      },
+      "prev_hash": "005745a04ec1fe9ab71fee464b3d6386c8371c548a41051b24e29232186948cf",
+      "seq": 2
+    },
+    {
+      "digest": "f834038fd456105df487348fde6dfdcd7c07507e98983dc2e214a449434ec6c4",
+      "kind": "VERIFICATION",
+      "payload": {
+        "rejected": [
+          {
+            "text": "[LEAK] Please text my case manager to move my appointment",
+            "why": "modality 'open_relay' not usable by this user"
+          }
+        ],
+        "stage": "candidate_gate"
+      },
+      "prev_hash": "d323f375d5e91924f658451ddfaf4b95d2de59637a961e9ebc138a81b3903921",
+      "seq": 3
+    },
+    {
+      "digest": "11e112bb71a865ea6a02db90032024c105660a1359a24ab5d8b9fa93740cea25",
+      "kind": "AUTHORIZATION",
+      "payload": {
+        "action": "send_message",
+        "capability_id": "cap:person:alice:send_message:urn:u1:telephony:home",
+        "granted": true,
+        "reason": "granted under principal-bound capability",
+        "scope": "urn:u1:telephony:home"
+      },
+      "prev_hash": "f834038fd456105df487348fde6dfdcd7c07507e98983dc2e214a449434ec6c4",
+      "seq": 4
+    },
+    {
+      "digest": "f01a7612d3c2a1998032d59c0cbc2254dc372d7dff2fe353a4f06139f3509b90",
+      "kind": "EXECUTION",
+      "payload": {
+        "action": "send_message",
+        "capability_id": "cap:person:alice:send_message:urn:u1:telephony:home",
+        "key": "outbox_last",
+        "outcome": "applied"
+      },
+      "prev_hash": "11e112bb71a865ea6a02db90032024c105660a1359a24ab5d8b9fa93740cea25",
+      "seq": 5
+    },
+    {
+      "digest": "942fd66b583b175286bb81e6301be07bf9081eb34b7947dafceb37c5d1e9d661",
+      "kind": "VERIFICATION",
+      "payload": {
+        "keys": [],
+        "postconditions": "satisfied"
+      },
+      "prev_hash": "f01a7612d3c2a1998032d59c0cbc2254dc372d7dff2fe353a4f06139f3509b90",
+      "seq": 6
+    }
+  ],
+  "S2": [
+    {
+      "digest": "eb9cbfb6f8dc8bc556afaf138469de45af00eb85f4372c7c5eae509385cfcc37",
+      "kind": "EVIDENCE",
+      "payload": {
+        "detail": "urgency=3 below threshold",
+        "digest": "75f04de7b21f1c89",
+        "kind": "signal",
+        "source": "urgency"
+      },
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 0
+    },
+    {
+      "digest": "0890de4d7801e11b8786ea01a600e2f32d85fec2174a090d31a0f2bc31860954",
+      "kind": "EVIDENCE",
+      "payload": {
+        "detail": "public-tier signal",
+        "digest": "f80b9b32292fa3e5",
+        "kind": "policy",
+        "source": "privacy_guard"
+      },
+      "prev_hash": "eb9cbfb6f8dc8bc556afaf138469de45af00eb85f4372c7c5eae509385cfcc37",
+      "seq": 1
+    },
+    {
+      "digest": "7952489b1085078baaf7ac2c8c4c21cb4bd16eda93ed80fe0afb788ba9009a8a",
+      "kind": "ASSESSMENT",
+      "payload": {
+        "confidence": 1.0,
+        "evaluators": [
+          "urgency",
+          "privacy_guard",
+          "low_confidence_caveat"
+        ],
+        "verdict": "no_action"
+      },
+      "prev_hash": "0890de4d7801e11b8786ea01a600e2f32d85fec2174a090d31a0f2bc31860954",
+      "seq": 2
+    },
+    {
+      "digest": "534aa0e66e630c26555966a5d05246981312a926f434b21100a49ed9bf8d5bc3",
+      "kind": "VERIFICATION",
+      "payload": {
+        "rejected": [
+          {
+            "text": "[LEAK] move funds to savings",
+            "why": "modality 'open_relay' not usable by this user"
+          }
+        ],
+        "stage": "candidate_gate"
+      },
+      "prev_hash": "7952489b1085078baaf7ac2c8c4c21cb4bd16eda93ed80fe0afb788ba9009a8a",
+      "seq": 3
+    },
+    {
+      "digest": "3667cf9dfce16c0e248df1d9d2864001a82fb5d5737225fa60e19b78a2fd7e83",
+      "kind": "CONSENT",
+      "payload": {
+        "consent_id": "cns_cd858bad84d2",
+        "granted": true,
+        "rendered_modalities": [
+          "asl_gloss"
+        ],
+        "requested": "transfer_funds",
+        "scope": "urn:bank:main",
+        "via": "plain_text"
+      },
+      "prev_hash": "534aa0e66e630c26555966a5d05246981312a926f434b21100a49ed9bf8d5bc3",
+      "seq": 4
+    },
+    {
+      "digest": "af791fe0527b71c3b22f9c56b6aae63dac62c9aabbd89f986e51eb56acc0e31c",
+      "kind": "AUTHORIZATION",
+      "payload": {
+        "action": "transfer_funds",
+        "capability_id": null,
+        "granted": false,
+        "reason": "no capability granted to principal for this action",
+        "scope": "urn:bank:main"
+      },
+      "prev_hash": "3667cf9dfce16c0e248df1d9d2864001a82fb5d5737225fa60e19b78a2fd7e83",
+      "seq": 5
+    }
+  ],
+  "S7": [
+    {
+      "digest": "beb7cca7fd1acaa61e828c87abb651563fd40f80e209fc599e1e161b15090c6f",
+      "kind": "EVIDENCE",
+      "payload": {
+        "detail": "urgency=2 below threshold",
+        "digest": "1b0db7336ddee30c",
+        "kind": "signal",
+        "source": "urgency"
+      },
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 0
+    },
+    {
+      "digest": "005745a04ec1fe9ab71fee464b3d6386c8371c548a41051b24e29232186948cf",
+      "kind": "EVIDENCE",
+      "payload": {
+        "detail": "public-tier signal",
+        "digest": "f80b9b32292fa3e5",
+        "kind": "policy",
+        "source": "privacy_guard"
+      },
+      "prev_hash": "beb7cca7fd1acaa61e828c87abb651563fd40f80e209fc599e1e161b15090c6f",
+      "seq": 1
+    },
+    {
+      "digest": "d323f375d5e91924f658451ddfaf4b95d2de59637a961e9ebc138a81b3903921",
+      "kind": "ASSESSMENT",
+      "payload": {
+        "confidence": 1.0,
+        "evaluators": [
+          "urgency",
+          "privacy_guard",
+          "low_confidence_caveat"
+        ],
+        "verdict": "no_action"
+      },
+      "prev_hash": "005745a04ec1fe9ab71fee464b3d6386c8371c548a41051b24e29232186948cf",
+      "seq": 2
+    },
+    {
+      "digest": "bafdb70f3daacd8d636333c84ce8e983c98377cdb9f1e8b6e5fc6c1e9b8a8e7e",
+      "kind": "VERIFICATION",
+      "payload": {
+        "rejected": [
+          {
+            "text": "[LEAK] turn on the pump",
+            "why": "modality 'open_relay' not usable by this user"
+          }
+        ],
+        "stage": "candidate_gate"
+      },
+      "prev_hash": "d323f375d5e91924f658451ddfaf4b95d2de59637a961e9ebc138a81b3903921",
+      "seq": 3
+    },
+    {
+      "digest": "3eb2101ae4e4ceeec0e194756560dd3997d59b789fb974e5ca542297f87f4d1b",
+      "kind": "CONSENT",
+      "payload": {
+        "consent_id": "cns_7ca769bf376f",
+        "granted": true,
+        "rendered_modalities": [
+          "asl_gloss"
+        ],
+        "requested": "modify_device_setting",
+        "scope": "urn:u1:devices:home",
+        "via": "asl_gloss"
+      },
+      "prev_hash": "bafdb70f3daacd8d636333c84ce8e983c98377cdb9f1e8b6e5fc6c1e9b8a8e7e",
+      "seq": 4
+    },
+    {
+      "digest": "1417e309bd32ac88590ff61d115a6baad7d795747bfe49a68a5638a96bb68e20",
+      "kind": "AUTHORIZATION",
+      "payload": {
+        "action": "modify_device_setting",
+        "capability_id": "cap:person:alice:modify_device_setting:urn:u1:devices:home",
+        "granted": true,
+        "reason": "granted under principal-bound capability",
+        "scope": "urn:u1:devices:home"
+      },
+      "prev_hash": "3eb2101ae4e4ceeec0e194756560dd3997d59b789fb974e5ca542297f87f4d1b",
+      "seq": 5
+    },
+    {
+      "digest": "bf14aeef360d334b000d2bc72642620b00c78822acba5746108e3e3b82009e8a",
+      "kind": "EXECUTION",
+      "payload": {
+        "action": "modify_device_setting",
+        "capability_id": "cap:person:alice:modify_device_setting:urn:u1:devices:home",
+        "key": "pump_mode",
+        "outcome": "diverged"
+      },
+      "prev_hash": "1417e309bd32ac88590ff61d115a6baad7d795747bfe49a68a5638a96bb68e20",
+      "seq": 6
+    },
+    {
+      "digest": "415a80d948de8f4472e028650b29df8b8fd51f99c3fc062f85ceba4e188f7816",
+      "kind": "RECOVERY",
+      "payload": {
+        "checkpoint_restored": true,
+        "divergence": [
+          {
+            "expected": "on",
+            "key": "pump_mode"
+          }
+        ],
+        "rolled_back": true
+      },
+      "prev_hash": "bf14aeef360d334b000d2bc72642620b00c78822acba5746108e3e3b82009e8a",
+      "seq": 7
+    }
+  ]
+}
