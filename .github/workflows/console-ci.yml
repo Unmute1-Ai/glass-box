@@ -34,6 +34,6 @@ jobs:
       - name: Harness red-team tests (32)
         working-directory: console/harness
         run: python -m unittest discover -s redteam
-      - name: Wrapper unit tests
+      - name: Wrapper and billing unit tests
         working-directory: console/server
-        run: python -m pytest tests/test_wrapper.py -q
+        run: python -m pytest tests/ -q
