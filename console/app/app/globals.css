@@ -1,0 +1,501 @@
+/*
+ * The console's one stylesheet — its own minimal component set, no UI kit.
+ * Tokens first, then layout, then components. Motion and contrast preferences
+ * are respected globally; focus is always visible.
+ */
+
+:root {
+  --ink: #16181d;
+  --ink-soft: #5b616e;
+  --edge: #c8ccd4;
+  --edge-strong: #16181d;
+  --paper: #fafaf8;
+  --panel: #ffffff;
+  --ok: #0c6b3d;
+  --warn: #8a4b00;
+  --danger: #a3161f;
+  --focus: #1f4fd8;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --sans: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+
+code,
+pre,
+.site-nav__brand,
+.panel-label {
+  font-family: var(--mono);
+}
+
+/* Focus is always visible, never removed. */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: the console ships almost no motion; this guarantees it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast: strengthen edges and text instead of relying on color alone. */
+@media (prefers-contrast: more) {
+  :root {
+    --ink: #000;
+    --ink-soft: #222;
+    --edge: #444;
+    --focus: #0000d0;
+  }
+  .button,
+  .scenario {
+    border-width: 2px !important;
+  }
+}
+
+/* ---- Chrome ---- */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 2px solid var(--edge-strong);
+  background: var(--panel);
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.25rem;
+  align-items: baseline;
+}
+
+.site-nav a,
+.site-header__upgrade {
+  text-decoration: none;
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+}
+
+.site-nav__brand {
+  font-weight: 700;
+}
+
+.site-header__plan {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.site-main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 3rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--edge);
+  padding: 0.75rem 1.25rem;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- Panels and labels ---- */
+
+.panel-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  margin: 0 0 0.4rem;
+}
+
+.run-console {
+  display: grid;
+  grid-template-columns: minmax(18rem, 1fr) minmax(0, 2fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 55rem) {
+  .run-console {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Scenario picker ---- */
+
+.scenario-picker__group {
+  border: 1px solid var(--edge);
+  margin: 0;
+  padding: 0.5rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.scenario {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.scenario:has(input:checked) {
+  border: 2px solid var(--edge-strong);
+  padding: calc(0.4rem - 1px) calc(0.5rem - 1px);
+}
+
+.scenario__id {
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.button {
+  font: inherit;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--edge-strong);
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.button--primary {
+  border-width: 2px;
+  font-weight: 700;
+}
+
+.button--danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.button--link {
+  border: none;
+  background: none;
+  padding: 0.15rem 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.scenario-picker .button--primary {
+  width: 100%;
+  margin-top: 0.6rem;
+}
+
+/* ---- States ---- */
+
+.state {
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  padding: 0.75rem 1rem;
+}
+
+.state--error {
+  border-left: 4px solid var(--danger);
+}
+
+.state--entitlement {
+  border-left: 4px solid var(--warn);
+}
+
+.state__title {
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+}
+
+.state__body {
+  color: var(--ink-soft);
+}
+
+/* ---- Result panel ---- */
+
+.run-panel__decision {
+  border: 1px solid var(--edge);
+  border-left: 4px solid var(--ok);
+  background: var(--panel);
+  padding: 0.6rem 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+}
+
+.run-panel__decision--denied {
+  border-left-color: var(--warn);
+}
+
+.run-panel__execution {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ---- Receipt chain ---- */
+
+.receipt-chain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.receipt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: baseline;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  padding: 0.4rem 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+.receipt__seq {
+  font-weight: 700;
+}
+
+.receipt__payload summary {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.receipt__payload pre {
+  margin: 0.4rem 0 0;
+  overflow-x: auto;
+  border-left: 2px solid var(--edge);
+  padding-left: 0.6rem;
+}
+
+.receipt__hashes {
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+}
+
+/* ---- Scoreboard ---- */
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.scoreboard__metric {
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  padding: 0.5rem 0.75rem;
+}
+
+.scoreboard__metric dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.scoreboard__metric dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.scoreboard__metric[data-ok="true"] dd {
+  color: var(--ok);
+}
+
+.scoreboard__metric[data-ok="false"] dd {
+  color: var(--danger);
+}
+
+/* ---- Structured run form ---- */
+
+.structured-run {
+  margin-top: 1rem;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  padding: 0.75rem;
+}
+
+.structured-run__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.field__label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.field input,
+.field select,
+.ledger-inspector__load input {
+  font: inherit;
+  padding: 0.3rem 0.45rem;
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.field__error {
+  color: var(--danger);
+  font-size: 0.78rem;
+}
+
+.structured-run__consent {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0.6rem 0;
+}
+
+.structured-run__note {
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+
+/* ---- Ledger inspector ---- */
+
+.ledger-inspector {
+  display: grid;
+  gap: 1rem;
+  max-width: 60rem;
+}
+
+.ledger-inspector__load {
+  display: flex;
+  gap: 0.6rem;
+  align-items: end;
+}
+
+.ledger-inspector__verify {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.ledger-inspector__server {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.ledger-inspector__verdict {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  margin: 0;
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.ledger-inspector__verdict--broken {
+  color: var(--danger);
+}
+
+.ledger-inspector__history ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.phase-outcomes {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+/* ---- Plans ---- */
+
+.plans {
+  max-width: 60rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.plans__table {
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+}
+
+.plans__table th,
+.plans__table td {
+  border: 1px solid var(--edge);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.plans__table tr[data-current="true"] {
+  outline: 2px solid var(--edge-strong);
+  outline-offset: -2px;
+}
+
+.plans__current-badge {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.plans__notice,
+.plans__issued {
+  border: 1px solid var(--edge);
+  border-left: 4px solid var(--warn);
+  background: var(--panel);
+  padding: 0.6rem 0.9rem;
+}
+
+.plans__keys ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.plans__denial-note {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
