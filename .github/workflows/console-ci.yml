@@ -1,0 +1,39 @@
+name: Console CI
+
+on:
+  pull_request:
+    paths:
+      - "console/**"
+      - ".github/workflows/console-ci.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "console/**"
+      - ".github/workflows/console-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  console:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install console dependencies
+        run: pip install -r console/server/requirements.txt
+      - name: Verify vendored harness checksums
+        working-directory: console/harness
+        run: sha256sum -c SHA256SUMS
+      - name: Harness core tests (20)
+        working-directory: console/harness
+        run: python -m unittest discover -s tests
+      - name: Harness red-team tests (32)
+        working-directory: console/harness
+        run: python -m unittest discover -s redteam
+      - name: Wrapper unit tests
+        working-directory: console/server
+        run: python -m pytest tests/test_wrapper.py -q
