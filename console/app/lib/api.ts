@@ -5,7 +5,17 @@
  */
 import { parse } from "lossless-json";
 import { normalizeRunResult, normalizeScenarios, normalizeStoredRun } from "./normalize";
-import type { EntitlementDetail, RunRequest, RunResult, Scenario, StoredRun } from "./types";
+import type {
+  ApiKeyRecord,
+  CheckoutResponse,
+  EntitlementDetail,
+  IssuedKey,
+  PlansSurface,
+  RunRequest,
+  RunResult,
+  Scenario,
+  StoredRun,
+} from "./types";
 
 export class ApiError extends Error {
   readonly status: number;
@@ -84,5 +94,55 @@ export async function postRun(body: RunRequest, fetchImpl: FetchLike = fetch): P
 export async function fetchRun(runId: string, fetchImpl: FetchLike = fetch): Promise<StoredRun> {
   return normalizeStoredRun(
     await request<StoredRun>(`/api/runs/${encodeURIComponent(runId)}`, { method: "GET" }, fetchImpl),
+  );
+}
+
+/** Billing surface — the contract implemented by console/server/billing/ (test mode). */
+
+export async function fetchPlans(fetchImpl: FetchLike = fetch): Promise<PlansSurface> {
+  return request<PlansSurface>("/api/billing/plans", { method: "GET" }, fetchImpl);
+}
+
+export async function startCheckout(
+  plan: string,
+  subject: string,
+  fetchImpl: FetchLike = fetch,
+): Promise<CheckoutResponse> {
+  return request<CheckoutResponse>("/api/billing/checkout", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ plan, subject }),
+  }, fetchImpl);
+}
+
+export async function listKeys(subject: string, fetchImpl: FetchLike = fetch): Promise<ApiKeyRecord[]> {
+  const keys = await request<ApiKeyRecord[]>(
+    `/api/billing/keys?subject=${encodeURIComponent(subject)}`,
+    { method: "GET" },
+    fetchImpl,
+  );
+  return keys.map((k) => ({ ...k, usage_this_hour: Number(k.usage_this_hour) }));
+}
+
+export async function issueKey(
+  subject: string,
+  fetchImpl: FetchLike = fetch,
+): Promise<IssuedKey> {
+  return request<IssuedKey>("/api/billing/keys", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ subject }),
+  }, fetchImpl);
+}
+
+export async function revokeKey(
+  keyId: string,
+  subject: string,
+  fetchImpl: FetchLike = fetch,
+): Promise<void> {
+  await request<{ revoked: boolean; key_id: string; mode: string }>(
+    `/api/billing/keys/${encodeURIComponent(keyId)}`,
+    { method: "DELETE", headers: { "X-U1-Subject": subject } },
+    fetchImpl,
   );
 }

@@ -75,3 +75,46 @@ export interface EntitlementDetail {
   plan: string;
   reason: string | null;
 }
+
+/** GET /api/billing/plans — the tier table, single source of truth on the server. */
+export interface BillingTier {
+  plan_id: string;
+  name: string;
+  price_note: string;
+  daily_preset_cap: number | null;
+  api_access: boolean;
+  api_rate_cap_per_hour: number | null;
+  structured_runs: boolean;
+  webhook_access: boolean;
+  run_history: boolean;
+}
+
+export interface PlansSurface {
+  mode: string;
+  tiers: BillingTier[];
+}
+
+/** POST /api/billing/checkout — Stripe Checkout session (test mode). */
+export interface CheckoutResponse {
+  checkout_url: string;
+  session_id: string;
+  plan: string;
+  mode: string;
+}
+
+/** POST /api/billing/keys — plaintext appears exactly once. */
+export interface IssuedKey {
+  key_id: string;
+  key: string;
+  plan: string;
+  mode: string;
+}
+
+/** GET /api/billing/keys — one row per key the subject owns. */
+export interface ApiKeyRecord {
+  key_id: string;
+  plan: string;
+  status: string;
+  created_at: string;
+  usage_this_hour: number;
+}
