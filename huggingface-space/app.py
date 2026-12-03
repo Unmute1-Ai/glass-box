@@ -91,5 +91,11 @@ This Space checks the exact pinned source revision. It does not run a live model
 **Unmute1AI · Accessibility first. Explicit authority. Reproducible evidence.**
 """)
 
+# Vercel entrypoint: expose the Gradio UI as a top-level ASGI app named "app".
+from fastapi import FastAPI
+
+app = FastAPI()
+app = gr.mount_gradio_app(app, demo, path="/")
+
 if __name__ == "__main__":
     demo.launch()
