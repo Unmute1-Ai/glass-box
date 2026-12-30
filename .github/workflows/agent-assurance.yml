@@ -46,7 +46,10 @@ jobs:
       - name: Run U1SiQ gate tests
         working-directory: v3-agent-assurance/u1siq
         run: node --test
-      - name: Typecheck
+      - name: Run Ghost Quantum integration tests
+        working-directory: v3-agent-assurance/u1siq
+        run: node --test ../ghost-quantum-bridge/bridge.test.ts
+      - name: Typecheck U1SiQ and bridge
         working-directory: v3-agent-assurance/u1siq
         run: npm ci && npm run typecheck
       - name: AuthorityBench (measured against the gate)
