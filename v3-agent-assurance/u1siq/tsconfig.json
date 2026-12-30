@@ -12,5 +12,5 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true
   },
-  "include": ["*.ts", "bench/*.ts"]
+  "include": ["*.ts", "bench/*.ts", "../ghost-quantum-bridge/*.ts"]
 }
